@@ -17,7 +17,7 @@ Other GameSir controllers that have the same config channel are picked up too an
 ## What it shows
 
 - One icon: a gamepad that fills up from left to right with the battery level, with the percentage next to it. Either one can be turned off. The indicator only appears while a controller is connected and answering.
-- **While charging** the controller hides its level. The gamepad gets a lightning bolt and keeps the last level it read, and after 90 minutes on the charger it shows the battery as full. You can change that time or turn it off.
+- **While charging** the controller hides its level. The percentage is hidden and the gamepad gets a lightning bolt, keeping the last level it read, and after 90 minutes on the charger it shows the battery as full. You can change that time or turn it off.
 - A notification when the battery drops to 15%.
 - A warning icon if a controller is found but the udev rule is missing.
 

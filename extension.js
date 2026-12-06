@@ -307,7 +307,10 @@ export default class GameSirBatteryExtension extends Extension {
             name: s.device.name,
             icon: batteryIconName(s.level, s.charging),
             showIcon: this._settings.get_boolean('show-icon'),
-            text: known && this._settings.get_boolean('show-percentage') ? `${s.level}%` : '',
+            // Only a real reading, not the stale one kept while charging. With
+            // no text the icon shows even if turned off, so the bolt is seen.
+            text: known && !s.charging && this._settings.get_boolean('show-percentage')
+                ? `${s.level}%` : '',
             status,
         });
     }
