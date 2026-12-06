@@ -1,0 +1,4 @@
+# Gives the logged-in user access to the hidraw nodes of GameSir controllers
+# (USB vendor 3537), so the GameSir Battery GNOME extension can ask them for
+# their battery level. Has to sort before 73-seat-late.rules for uaccess.
+KERNEL=="hidraw*", ATTRS{idVendor}=="3537", TAG+="uaccess"

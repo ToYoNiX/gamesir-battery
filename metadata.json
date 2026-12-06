@@ -1,0 +1,8 @@
+{
+  "uuid": "gamesir-battery@toyonix.github.io",
+  "name": "GameSir Battery",
+  "description": "Shows the battery of GameSir controllers in the top bar, read straight from the controller. Needs a udev rule, see the README.",
+  "shell-version": ["46", "47", "48", "49"],
+  "settings-schema": "org.gnome.shell.extensions.gamesir-battery",
+  "url": "https://github.com/ToYoNiX/gamesir-battery"
+}

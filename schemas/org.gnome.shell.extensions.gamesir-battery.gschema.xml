@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.gamesir-battery"
+          path="/org/gnome/shell/extensions/gamesir-battery/">
+    <key name="poll-interval" type="i">
+      <range min="5" max="600"/>
+      <default>20</default>
+      <summary>Seconds between battery checks</summary>
+    </key>
+    <key name="panel-box" type="s">
+      <choices>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
+      <default>'right'</default>
+      <summary>Top bar section the indicator goes in</summary>
+    </key>
+    <key name="show-controller-icon" type="b">
+      <default>true</default>
+      <summary>Show a gamepad icon next to the battery</summary>
+    </key>
+    <key name="show-percentage" type="b">
+      <default>true</default>
+      <summary>Show the battery percentage as text</summary>
+    </key>
+    <key name="charge-full-minutes" type="i">
+      <range min="0" max="600"/>
+      <default>90</default>
+      <summary>Minutes on the charger before it is shown as full</summary>
+      <description>The controller hides its level while charging. After this long on the charger the battery is shown as full. 0 turns this off.</description>
+    </key>
+    <key name="low-battery-threshold" type="i">
+      <range min="0" max="50"/>
+      <default>15</default>
+      <summary>Notify when the battery drops to this percentage</summary>
+      <description>0 turns the notification off.</description>
+    </key>
+    <key name="last-level" type="i">
+      <range min="-1" max="100"/>
+      <default>-1</default>
+      <summary>Last level the controller reported</summary>
+      <description>Shown while charging, when the controller hides it. -1 when unknown.</description>
+    </key>
+  </schema>
+</schemalist>
