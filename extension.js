@@ -18,29 +18,23 @@ const MAX_MISSES = 2;
 // Wait after a hidraw node shows up, for udev to finish giving us access.
 const SETTLE_MS = 1500;
 
+// Icons from icons/, made by tools/make-icons.js: a gamepad filled up to
+// the level, in steps of 10, with a bolt while charging.
 function batteryIconName(level, charging) {
-    if (level < 0)
-        return 'battery-missing-symbolic';
-    const step = Math.round(level / 10) * 10;
-    if (charging)
-        return step === 100 ? 'battery-level-100-charged-symbolic' : `battery-level-${step}-charging-symbolic`;
-    return `battery-level-${step}-symbolic`;
+    const step = level < 0 ? 'missing' : Math.round(level / 10) * 10;
+    return `gamesir-battery-${step}${charging ? '-charging' : ''}-symbolic.svg`;
 }
 
 const Indicator = GObject.registerClass(
 class Indicator extends PanelMenu.Button {
     _init(extension) {
         super._init(0.5, extension.metadata.name);
+        this._iconDir = extension.dir.get_child('icons');
 
         const box = new St.BoxLayout({style_class: 'panel-status-indicators-box'});
-        this._controllerIcon = new St.Icon({
-            icon_name: 'input-gaming-symbolic',
-            style_class: 'system-status-icon',
-        });
-        this._batteryIcon = new St.Icon({style_class: 'system-status-icon'});
+        this._icon = new St.Icon({style_class: 'system-status-icon'});
         this._label = new St.Label({y_align: Clutter.ActorAlign.CENTER});
-        box.add_child(this._controllerIcon);
-        box.add_child(this._batteryIcon);
+        box.add_child(this._icon);
         box.add_child(this._label);
         this.add_child(box);
 
@@ -53,9 +47,14 @@ class Indicator extends PanelMenu.Button {
         this.menu.addAction('Settings', () => extension.openPreferences());
     }
 
-    show({name, icon, text, status, controllerIcon}) {
-        this._controllerIcon.visible = controllerIcon;
-        this._batteryIcon.icon_name = icon;
+    // icon: a file in icons/, or a themed icon name when it has no .svg.
+    // The icon is kept when there is no text, so the indicator never ends
+    // up empty.
+    show({name, icon, showIcon, text, status}) {
+        this._icon.gicon = icon.endsWith('.svg')
+            ? Gio.FileIcon.new(this._iconDir.get_child(icon))
+            : Gio.ThemedIcon.new(icon);
+        this._icon.visible = showIcon || text === '';
         this._label.text = text;
         this._label.visible = text !== '';
         this._nameItem.label.text = name;
@@ -89,7 +88,7 @@ export default class GameSirBatteryExtension extends Extension {
                 this._addIndicator();
             }),
             this._settings.connect('changed::poll-interval', () => this._startTimer()),
-            ...['show-controller-icon', 'show-percentage', 'charge-full-minutes'].map(key =>
+            ...['show-icon', 'show-percentage', 'charge-full-minutes'].map(key =>
                 this._settings.connect(`changed::${key}`, () => this._render())),
         ];
 
@@ -282,14 +281,13 @@ export default class GameSirBatteryExtension extends Extension {
             return;
         }
 
-        const controllerIcon = this._settings.get_boolean('show-controller-icon');
         if (s.noAccess) {
             this._indicator.show({
                 name: s.device.name,
                 icon: 'dialog-warning-symbolic',
+                showIcon: true,
                 text: '',
                 status: `No access to ${s.device.path}, install the udev rule from the README.`,
-                controllerIcon,
             });
             return;
         }
@@ -308,9 +306,9 @@ export default class GameSirBatteryExtension extends Extension {
         this._indicator.show({
             name: s.device.name,
             icon: batteryIconName(s.level, s.charging),
+            showIcon: this._settings.get_boolean('show-icon'),
             text: known && this._settings.get_boolean('show-percentage') ? `${s.level}%` : '',
             status,
-            controllerIcon,
         });
     }
 }

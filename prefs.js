@@ -27,12 +27,15 @@ export default class GameSirBatteryPreferences extends ExtensionPreferences {
         const page = new Adw.PreferencesPage();
         window.add(page);
 
-        const panel = new Adw.PreferencesGroup({title: 'Top Bar'});
+        const panel = new Adw.PreferencesGroup({
+            title: 'Top Bar',
+            description: 'With both off the icon is still shown.',
+        });
         page.add(panel);
-        panel.add(switchRow(settings, 'show-controller-icon',
-            'Gamepad Icon', 'Show a gamepad icon next to the battery'));
+        panel.add(switchRow(settings, 'show-icon',
+            'Gamepad Icon', 'The gamepad that fills up with the battery level'));
         panel.add(switchRow(settings, 'show-percentage',
-            'Percentage', 'Show the battery percentage as text'));
+            'Percentage', 'Show the battery percentage next to the icon'));
         const position = new Adw.ComboRow({
             title: 'Position',
             subtitle: 'Top bar section the indicator goes in',

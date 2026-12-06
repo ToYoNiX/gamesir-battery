@@ -16,13 +16,14 @@
       <default>'right'</default>
       <summary>Top bar section the indicator goes in</summary>
     </key>
-    <key name="show-controller-icon" type="b">
+    <key name="show-icon" type="b">
       <default>true</default>
-      <summary>Show a gamepad icon next to the battery</summary>
+      <summary>Show the gamepad icon that fills up with the battery level</summary>
+      <description>Kept anyway when there is no percentage to show, so the indicator never ends up empty.</description>
     </key>
     <key name="show-percentage" type="b">
       <default>true</default>
-      <summary>Show the battery percentage as text</summary>
+      <summary>Show the battery percentage next to the icon</summary>
     </key>
     <key name="charge-full-minutes" type="i">
       <range min="0" max="600"/>
