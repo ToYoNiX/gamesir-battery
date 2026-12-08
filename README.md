@@ -10,9 +10,9 @@ GameSir controllers don't report their battery the standard way, so UPower, GNOM
 |---------------------|-------------------|-------------|-----------|
 | GameSir Nova 2 Lite | 2.4 GHz receiver  | `3537:1098` | Works     |
 | GameSir Nova 2 Lite | USB cable         | `3537:100f` | Works     |
-| GameSir Nova 2 Lite | Bluetooth         |             | Untested  |
+| GameSir Nova 2 Lite | Bluetooth         |             | Unsupported |
 
-Other GameSir controllers that have the same config channel are picked up too and shown as "GameSir controller". If yours works (see [Testing a controller](#testing-a-controller)), open an issue or a pull request so it can be added here.
+Other GameSir controllers that have the same config channel are picked up too and shown as "GameSir controller". If yours works (see [Testing a controller](#testing-a-controller)), open an issue or a pull request so it can be added here. Bluetooth is not supported because the controller in bluetooth no matter what mode it is in reports its battery via another bluetooth connection.
 
 ## What it shows
 
